@@ -3,13 +3,44 @@
 <!-- LANDING formato-curso v6 — usa assets/aula.css (mesmos tokens, tema papel).
      A lista de aulas entre os marcadores AULAS é preenchida pelo montar-curso.py. Troque os [ ]. -->
 <html data-theme="papel" lang="en">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Essential Design in Figma for Creators v6.2 · ARCKHÉ PRO</title>
+<title>Essential Design in Figma for Creators v6.2 · ARCKHÉ</title>
 <meta content="Create and review a cover and three pages in Figma." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;family=Inter:wght@400;500;600;700&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/aula.css" rel="stylesheet"/>
 <style>
   .l-hero{padding:32px 0 8px}
@@ -29,7 +60,7 @@
   @media(max-width:640px){.pq{grid-template-columns:1fr}}
 </style>
 <link data-nome="Português" href="../landing.html" hreflang="pt-BR" rel="alternate"/><link data-nome="English" href="landing.html" hreflang="en" rel="alternate"/><link data-nome="Español" href="../es/landing.html" hreflang="es" rel="alternate"/></head>
-<body><header class="bar"><div class="bar-inner"><span class="brand"><a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ</a><a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/">PRO</a><span class="course">Figma v6.2</span></span><a class="btn" href="curso.html#trilha">enter the course</a><nav aria-label="Language" class="langs" style="display:flex;gap:10px;flex-wrap:wrap;font-size:14px;padding:8px 0"><a href="../landing.html">Português</a><a aria-current="page" href="landing.html">English</a><a href="../es/landing.html">Español</a></nav></div></header><main class="wrap"><section class="l-hero"><p class="kicker">Design · v6.2 · free course</p><h1>Organize ideas <em>into visual pieces</em></h1><p class="lead">Create a cover and three pages with images, text, and criteria you can check.</p><a class="big" href="curso.html#trilha">start now →</a><p class="l-sub">6 modules · 18 lessons of ~15 minutes · set aside 8–12 hours for the work</p><figure class="cena"><img alt="Photographer and guide plan a series of visual pieces." height="720" src="../assets/img/trilha.webp" width="1280"/></figure></section>
+<body><div class="rc-panel" role="region" aria-label="Ajustes de leitura" translate="no"><div class="rc-group" role="group" aria-label="Tema"><button type="button" class="rc-btn" data-arckhe-set-theme="papel">Papel</button><button type="button" class="rc-btn" data-arckhe-set-theme="sepia">Sepia</button><button type="button" class="rc-btn" data-arckhe-set-theme="escuro">Escuro</button></div> <div class="rc-group" role="group" aria-label="Fonte"><button type="button" class="rc-btn" data-arckhe-set-font="serif">Serif</button><button type="button" class="rc-btn" data-arckhe-set-font="sans">Sans</button><button type="button" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade máxima">Aa↹</button></div> <div class="rc-group" role="group" aria-label="Tamanho do texto"><button type="button" class="rc-btn" data-arckhe-set-fontscale="100">A</button><button type="button" class="rc-btn" data-arckhe-set-fontscale="112">A+</button><button type="button" class="rc-btn" data-arckhe-set-fontscale="125">A++</button></div> <div class="rc-group" role="group" aria-label="Largura da linha"><button type="button" class="rc-btn" data-arckhe-set-linewidth="62">Estreito</button><button type="button" class="rc-btn" data-arckhe-set-linewidth="66">Medio</button><button type="button" class="rc-btn" data-arckhe-set-linewidth="70">Largo</button></div></div><header class="bar"><div class="bar-inner"><span class="brand"><a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ</a><span class="course">Figma v6.2</span></span><a class="btn" href="curso.html#trilha">enter the course</a><nav aria-label="Language" class="langs" style="display:flex;gap:10px;flex-wrap:wrap;font-size:14px;padding:8px 0"><a href="../landing.html">Português</a><a aria-current="page" href="landing.html">English</a><a href="../es/landing.html">Español</a></nav></div></header><main class="wrap"><section class="l-hero"><p class="kicker">Design · v6.2 · free course</p><h1>Organize ideas <em>into visual pieces</em></h1><p class="lead">Create a cover and three pages with images, text, and criteria you can check.</p><a class="big" href="curso.html#trilha">start now →</a><p class="l-sub">6 modules · 18 lessons of ~15 minutes · set aside 8–12 hours for the work</p><figure class="cena"><img alt="Photographer and guide plan a series of visual pieces." height="720" src="../assets/img/trilha.webp" width="1280"/></figure></section>
 <section class="l-sec"><h2>From file to delivery</h2><div class="res"><div><b>Organize</b>Frames, layers, dimensions, and crops.</div><div><b>Compose</b>Text, spacing, colors, and purposeful effects.</div><div><b>Reuse and review</b>Styles, components, and checked files.</div></div></section>
 <section class="l-sec"><h2>The Luz de Rua case</h2><p>Tainá, a 32-year-old photographer, and Álvaro, a 61-year-old guide, create pieces for a fictional photo walk. The images were created with Codex. The layouts explain choices; they are not screenshots of the Figma interface.</p><p><a href="kit.html">Open the source image and plan for the four pieces</a>. You will create your own working file during the lessons.</p></section>
 <section class="l-sec"><h2>How to study</h2><p>You need a computer, browser, and Figma account with editing permission. The layouts use basic features in one file and one page. Check your account limits. A phone is useful for reading and review; production takes place on a computer.</p><p>The lessons include ten-minute practices. The full series takes additional time: set aside 8–12 hours for study and production. Completion requires four checked PNGs and an editable .fig copy. A task missing a required file remains pending.</p><p>Progress stays in this browser. Save a copy through the journey panel. The course contains reading, examples, and activities; it is not recorded video lessons.</p></section>
@@ -139,4 +170,45 @@
 </details>
 </div>
 <script>(function(){function abre(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}abre();addEventListener("hashchange",abre);})();</script>
-<!--/AULAS--></section><section class="l-sec"><h2>Start with the file</h2><a class="big" href="curso.html#aula-1">open the first lesson →</a></section></main><footer class="wrap">Figma for Creators v6.2 · ARCKHÉ PRO</footer></body></html>
+<!--/AULAS--></section><section class="l-sec"><h2>Start with the file</h2><a class="big" href="curso.html#aula-1">open the first lesson →</a></section></main><footer class="wrap">Figma for Creators v6.2 · Arckhé</footer><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>
